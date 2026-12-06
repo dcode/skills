@@ -1,12 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dcode-agents",
+  "version": "0.1.0",
   "description": "Engineering skills from a loose idea to merged code: design interviews, specs, tickets, test-first implementation, review, debugging, and Python / marimo tooling.",
   "author": {
     "name": "Derek Ditch",
     "url": "https://github.com/dcode"
   },
-  "homepage": "https://github.com/dcode/agents",
-  "repository": "https://github.com/dcode/agents",
+  "homepage": "https://github.com/dcode/skills",
+  "repository": "https://github.com/dcode/skills",
+  "license": "AGPL-3.0-or-later",
   "keywords": ["skills", "engineering", "planning", "tdd", "code-review", "python", "marimo", "tasknotes"]
 }
