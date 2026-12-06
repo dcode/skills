@@ -1,0 +1,3 @@
+# don't commit worktrees
+**/.claude/worktrees/
+
