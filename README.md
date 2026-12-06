@@ -13,14 +13,18 @@ conventions they follow.
 The repo root is an [Agent Plugins](https://agent-plugins.org/specification) package: `plugin.json` describes it and
 `skills/` holds the skills. Clients that install plugins get every skill at once and pick up changes when they update.
 
-In Claude Code:
+In claude.ai, Cowork, or the Claude desktop app: open **Customize > Plugins**, choose **Add marketplace**, enter
+`dcode/skills`, and install `dcode-agents`. Turn on **Sync automatically** to get updates. Plugins added this way also
+sync to Claude Code and cloud sessions.
+
+In Claude Code alone:
 
 ```shell
-claude plugin marketplace add dcode/agents
+claude plugin marketplace add dcode/skills
 claude plugin install dcode-agents@dcode-agents
 ```
 
-The plugin declares no `version`, so Claude Code treats every new commit on `main` as an update. To pull changes:
+The plugin declares a SemVer `version`, and Claude Code updates when it changes. To pull changes:
 
 ```shell
 claude plugin marketplace update dcode-agents
@@ -34,15 +38,15 @@ Or turn on auto-update for the `dcode-agents` marketplace in the `/plugin` menu 
 For clients without plugin support, install globally for your user:
 
 ```shell
-git clone https://github.com/dcode/agents.git ~/.agents
+git clone https://github.com/dcode/skills.git ~/.agents
 ```
 
 or checkout elsewhere and symlink:
 
 ```shell
 cd ~/Projects/
-git clone https://github.com/dcode/agents.git
-ln -sf "$(readlink -f agents)" "${HOME}/.agents"
+git clone https://github.com/dcode/skills.git
+ln -sf "$(readlink -f skills)" "${HOME}/.agents"
 ```
 
 The skills live in `~/.agents/skills/<name>/SKILL.md`. If your client looks for skills somewhere else, point that
@@ -70,4 +74,9 @@ pre-commit run --all-files
 ```
 
 The hooks lint and format Markdown (rumdl), check shell scripts (shellcheck), and validate every skill against the
-spec and this repo's conventions (`scripts/validate_skills.py`).
+spec and this repo's conventions (`scripts/validate_skills.py`). Edit `plugin.json`, not its copy in `.claude-plugin/`;
+`scripts/check_plugin_manifests.py` fails the commit until the copy and the marketplace version match.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE).

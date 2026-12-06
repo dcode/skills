@@ -43,9 +43,14 @@ intent, apply the conventions below, and generalize language-specific examples (
   manifest, checked against the published schema by pre-commit) plus `skills/`. Keep `skills/` flat; plugin clients
   only look at its immediate subdirectories.
 - `.claude-plugin/marketplace.json` makes the repo a Claude Code marketplace whose one plugin is the repo root. Check
-  changes with `claude plugin validate .`.
-- Neither manifest sets `version`, so clients that track git treat every commit on `main` as an update. If you add a
-  `version`, set the same SemVer value in both files and bump it on every release, or installs stop updating.
+  changes with `claude plugin validate .` (add `--profile directory` for the stricter checks claude.ai applies).
+- `.claude-plugin/plugin.json` is a byte-identical copy of `plugin.json`: Claude only reads the manifest there, and
+  claude.ai's marketplace sync rejects a symlink. Edit `plugin.json`, then `cp plugin.json .claude-plugin/plugin.json`;
+  the `check-plugin-manifests` hook (`scripts/check_plugin_manifests.py`) fails if they differ. Keep the manifest to
+  the Agent Plugins schema's keys; Claude-only settings (such as `skills`) go in the marketplace entry.
+- The version lives in `plugin.json` and in the marketplace entry, and the hook requires them to match. Bump both to
+  the next SemVer on every release, then tag `v<version>` once it merges, or installs stop updating.
+- Licensed AGPL-3.0-or-later (`LICENSE`).
 
 ## Layout the skills write in a target repo
 
