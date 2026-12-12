@@ -21,6 +21,7 @@ intent, apply the conventions below, and generalize language-specific examples (
 - **Building and fixing**: `implement` (U), `implement-spec` (U), `tdd`, `diagnosing-bugs`, `code-review`
 - **Python and notebooks**: `python-project-scaffold`, `setup-pre-commit` (U), `marimo-notebook`, `marimo-batch`,
   `anywidget`
+- **Dotfiles**: `chezmoi-add`
 - **Session and meta**: `handoff` (U), `writing-for-agents`
 
 ## Skill conventions

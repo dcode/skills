@@ -3,8 +3,8 @@
 Engineering skills for AI coding agents, packaged per the
 [Agent Skills specification](https://agentskills.io/specification) so any compliant client (Goose, Claude Code, and
 others) can load them. They take work from a loose idea to merged code: design interviews, specs, tickets, test-first
-implementation, review, debugging, and Python / marimo tooling. See [AGENTS.md](AGENTS.md) for the full list and the
-conventions they follow.
+implementation, review, debugging, Python / marimo tooling, and chezmoi dotfiles. See [AGENTS.md](AGENTS.md) for the
+full list and the conventions they follow.
 
 ## Install
 
