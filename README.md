@@ -1,4 +1,8 @@
-# Agent Things
+# Agent Skills
+
+<p align="center">
+    <img src="resources/set-of-skills.png" alt="What I do have is a particular set of skills." width="400">
+</p>
 
 Engineering skills for AI coding agents, packaged per the
 [Agent Skills specification](https://agentskills.io/specification) so any compliant client (Goose, Claude Code, and
