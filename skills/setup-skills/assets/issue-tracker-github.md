@@ -70,6 +70,24 @@ a fork, `gh` can default to the upstream parent, so before the first `gh issue c
 of a session, check the target with `gh repo view --json nameWithOwner` and
 confirm it with the user if it is not their repo.
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) (`<type>(<optional scope>): <description>`, such as
+`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
+
+Reference the associated GitHub issue in a commit footer (trailer) so GitHub links the commit and drives issue closing
+on merge:
+
+- Resolving an issue: `Fixes: #<number>` (or `Closes: #<number>`, `Resolves: #<number>`), which auto-closes the issue
+  when merged into the default branch.
+- Partial progress: `Refs: #<number>` (links the commit without auto-closing the issue).
+
+```text
+feat(auth): refresh expired session tokens
+
+Fixes: #42
+```
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external

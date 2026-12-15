@@ -70,6 +70,22 @@ says the session is dead.
   add a `wontfix` tag, and say why under `## Comments`. Then remove its `uid` from every other ticket's `blockedBy`, so
   nothing waits on work that will never happen.
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) (`<type>(<optional scope>): <description>`, such as
+`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
+
+Reference the associated ticket in a commit footer (trailer) so git history and `code-review` link back to it:
+
+- Resolving a ticket: `Fixes: .scratch/<feature-slug>/issues/<NN>-<slug>.md` (or `Closes:` / `Resolves:`).
+- Partial progress: `Refs: .scratch/<feature-slug>/issues/<NN>-<slug>.md`.
+
+```text
+feat(orders): add order schema
+
+Fixes: .scratch/orders/issues/01-add-order-schema.md
+```
+
 ## When a skill says "publish to the issue tracker"
 
 Create a new TaskNote under `.scratch/<feature-slug>/issues/` (creating the directory if needed); a spec goes to

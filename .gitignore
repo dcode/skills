@@ -1,0 +1,35 @@
+# macOS / OS cruft
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files and workspace settings
+*~
+*.swp
+*.swo
+*.swn
+*.bak
+*.tmp
+*.orig
+\#*#
+.#*
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Local tool caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.rumdl_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Local environment files
+.env
+.env.*
+!.env.example
