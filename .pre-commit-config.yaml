@@ -37,13 +37,13 @@ repos:
     hooks:
       - id: shellcheck
 
-  # plugin.json must match the Agent Plugins 1.0.0 manifest schema.
+  # plugin.json (and its .claude-plugin/ copy) must match the Agent Plugins 1.0.0 manifest schema.
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.39.0
     hooks:
       - id: check-jsonschema
         name: check plugin.json (Agent Plugins 1.0.0 schema)
-        files: ^plugin\.json$
+        files: ^(\.claude-plugin/)?plugin\.json$
         args: [--schemafile, https://agent-plugins.org/schemas/1.0.0/plugin.schema.json]
 
   - repo: local
@@ -54,4 +54,13 @@ repos:
         language: python
         additional_dependencies: [pyyaml>=6]
         files: ^(skills/|scripts/validate_skills\.py$)
+        pass_filenames: false
+
+      # .claude-plugin/plugin.json is a byte-identical copy of plugin.json (claude.ai won't read a symlink), and the
+      # marketplace entry's version must match.
+      - id: check-plugin-manifests
+        name: check plugin manifests match
+        entry: python scripts/check_plugin_manifests.py
+        language: python
+        files: ^(plugin\.json|\.claude-plugin/.*\.json|scripts/check_plugin_manifests\.py)$
         pass_filenames: false

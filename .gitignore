@@ -21,6 +21,9 @@ Desktop.ini
 *.sublime-workspace
 *.sublime-project
 
+# don't commit worktrees
+**/.claude/worktrees/
+
 # Local tool caches and virtual environments
 __pycache__/
 *.py[cod]

@@ -8,7 +8,8 @@
     {
       "name": "dcode-agents",
       "source": "./",
-      "description": "Engineering skills from a loose idea to merged code: design interviews, specs, tickets, test-first implementation, review, debugging, and Python / marimo tooling.",
+      "version": "0.2.0",
+      "description": "Engineering skills from a loose idea to merged code: design interviews, specs, tickets, test-first implementation, review, debugging, Python / marimo tooling, and chezmoi dotfiles.",
       "skills": "./skills/"
     }
   ]
