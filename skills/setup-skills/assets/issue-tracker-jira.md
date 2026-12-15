@@ -26,7 +26,7 @@ Fill these in when `setup-skills` creates this file (check issue types and field
   posting:
   - Headings: `h2. Heading`, `h3. Heading`
   - Emphasis and code: `*bold*`, `_italic_`, `{{monospace}}`, `{code:python}...{code}`
-  - Lists: `* ` for bullets (use `* ` for acceptance criteria; Jira wiki has no `- [ ]` checkboxes), `# ` for numbered
+  - Lists: `*` for bullets (use `*` for acceptance criteria; Jira wiki has no `- [ ]` checkboxes), `#` for numbered
     items
   - Links and quotes: `[link text|https://url]` (issue keys like `ABC-123` auto-link), `bq. quoted line`
 - **Labels**: single tokens with no whitespace (hyphens and colons are allowed, e.g. `ready-for-agent`,
@@ -150,11 +150,14 @@ Used by the `wayfinder` skill. The **map** is a single issue (usually an `Epic`)
 - **Map**: a single issue labeled `wayfinder:map`, holding the Destination / Notes / Decisions so far / Not yet
   specified / Out of scope sections in Jira wiki markup. Create it with `jira_create_issue` (`issue_type="Epic"`,
   `epic_name="..."`, `labels=["wayfinder:map"]`).
+
 - **Child ticket**: an issue parented to the map via `epic="<MAP-KEY>"` (or `parent` / `relates to` per **Make an issue
   a child of a parent**). Label with `wayfinder:<type>` (`wayfinder:research`, `wayfinder:prototype`,
   `wayfinder:grilling`, `wayfinder:task`), never a triage label.
+
 - **Blocking**: native Jira issue links (`blocks` / `is blocked by`); see **Blocking** under Conventions. Wire edges in
   a second pass after creating the tickets so every key exists.
+
 - **Frontier query**: list the map's open, unclaimed children with `jira_search`, then drop any child with an open
   blocker (see **Check open blockers**); first in creation order wins.
 
@@ -168,11 +171,13 @@ Used by the `wayfinder` skill. The **map** is a single issue (usually an `Epic`)
 
 - **Claim**: as in **Claiming** above (`jira_assign_issue`, transition to in-progress, and session comment), as the
   session's first write.
+
 - **Resolve**:
   1. Post the answer via `jira_add_comment(key="<KEY>", body="...")`.
   2. Close the ticket as **Done** above (`jira_list_transitions` + `jira_transition_issue`).
   3. Read the map with `jira_get_issue(key="<MAP-KEY>")` and update its description via `jira_edit_issue` to append a
      context pointer (`* [<Ticket title>|<issue URL>]: <one-line gist>`) under `h2. Decisions so far`.
+
 - **Out of scope**: close the ticket as **Won't do** above, then read the map and update its description via
   `jira_edit_issue` to append one line (`* [<Ticket title>|<issue URL>]: <gist and why out of scope>`) under
   `h2. Out of scope`.
